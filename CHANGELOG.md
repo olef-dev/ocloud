@@ -4,6 +4,14 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.2.0
+
+Workspaces keep their files on their own disk, with snapshots and undo for deletes.
+
+- **Snapshots**: `ocloud workspace snapshot <name>`, `snapshots`, `snapshot-rm`; daily snapshots are kept for 7 days.
+- **Restore and fork**: `ocloud workspace restore <snapshot> --name <new>` makes a new workspace from any snapshot.
+- **Undelete**: a deleted workspace can be brought back for 7 days with `ocloud workspace undelete`; `ocloud workspace ls --deleted` lists them.
+
 ## v4.1.1
 
 - `ocloud ssh`, `forward` and `run` connect through Olef's edge address (4.1.0 could not reach workspaces).
