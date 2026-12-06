@@ -4,6 +4,10 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.1.1
+
+- `ocloud ssh`, `forward` and `run` connect through Olef's edge address (4.1.0 could not reach workspaces).
+
 ## v4.1.0
 
 Cloud workspaces: a Linux machine of your own in Olef Cloud, billed per second while it runs.
