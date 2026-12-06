@@ -4,6 +4,15 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.0.0
+
+`ocloud` for the new Olef: one standalone CLI for [app.olef.dev](https://app.olef.dev).
+
+- **Sign in once**: `ocloud login` signs you in through the browser and keeps the session for later commands; `ocloud logout` ends it.
+- **Run your org from the terminal**: scopes and budgets, approvals in `ocloud inbox`, flows, workspaces (`ocloud ssh`, `ocloud preview`, `ocloud forward`) and artifacts.
+- **Blueprints**: `ocloud init`, `ocloud plan` and `ocloud apply` set up a team from one declarative file.
+- **Stands alone**: no longer installs or needs the `olef` CLI. Commands from ocloud 3.x are gone, and so is the Olef Cloud they talked to.
+
 ## v3.18.1
 
 - **Safer workspace cleanup on your own computer**: the host agent removes only the folders of workspaces Olef Cloud says were deleted, so folders from an earlier registration of the same machine are kept.

@@ -15,8 +15,8 @@ steps to reproduce. We aim to acknowledge reports within three business days.
 
 ## Supported versions
 
-Security fixes go into the latest release. Update with `ocloud update` or
-your package manager.
+Security fixes go into the latest release. Update with your package
+manager (`brew upgrade ocloud`, `scoop update ocloud`) or the installer.
 
 ## Scope
 

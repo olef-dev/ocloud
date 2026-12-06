@@ -1,19 +1,19 @@
 # Olef Cloud CLI (`ocloud`)
 
-**Olef Cloud control plane, remote workspaces, cloud emulators, remote device leasing, and host daemon.**
+**The command line for Olef: scopes and budgets, approvals, flows, workspaces, and declarative Blueprints.**
 
 **Website:** [olef.dev](https://olef.dev) ·
-**Releases:** [latest](https://github.com/olef-dev/ocloud/releases/latest) ·
-**Docs & Issues:** [olef-dev/olef](https://github.com/olef-dev/olef)
+**Console:** [app.olef.dev](https://app.olef.dev) ·
+**Releases:** [latest](https://github.com/olef-dev/ocloud/releases/latest)
 
 This repository holds public binary releases and the changelog for `ocloud`.
-The local device toolbelt (`olef`), full user documentation, agent plugins, and issue tracker live at [olef-dev/olef](https://github.com/olef-dev/olef).
+It is a single standalone binary; it doesn't need the local device CLI (`olef`).
 
 Free for everyone, including commercial use; see [LICENSE.md](LICENSE.md).
 
 ## Install
 
-Homebrew (macOS, Linux — also installs `olef`):
+Homebrew (macOS, Linux):
 
 ```bash
 brew install olef-dev/tap/ocloud
@@ -22,10 +22,12 @@ brew install olef-dev/tap/ocloud
 Shell installer (macOS, Linux — standalone `ocloud` binary):
 
 ```bash
-curl --proto '=https' --tlsv1.2 -LsSf https://github.com/olef-dev/ocloud/releases/latest/download/ocloud-installer.sh | sh
+gh release download --repo olef-dev/ocloud --pattern ocloud-installer.sh &&
+gh release verify-asset --repo olef-dev/ocloud ./ocloud-installer.sh &&
+sh ./ocloud-installer.sh
 ```
 
-Windows (Scoop — also installs `olef`, or the standalone PowerShell installer):
+Windows (Scoop, or the standalone PowerShell installer):
 
 ```powershell
 scoop bucket add olef https://github.com/olef-dev/scoop-bucket
@@ -33,20 +35,29 @@ scoop install ocloud
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -c "irm https://github.com/olef-dev/ocloud/releases/latest/download/ocloud-installer.ps1 | iex"
+gh release download --repo olef-dev/ocloud --pattern ocloud-installer.ps1
+if ($LASTEXITCODE -ne 0) { throw "Download failed" }
+gh release verify-asset --repo olef-dev/ocloud ./ocloud-installer.ps1
+if ($LASTEXITCODE -ne 0) { throw "Installer verification failed" }
+& ./ocloud-installer.ps1
 ```
 
 ## Quickstart
 
 ```bash
-ocloud login                    # sign in through app.olef.dev
-ocloud link                     # link this project to a cloud workspace
-ocloud run -- olef app apply    # build and run on the cloud workspace
-ocloud workspace attach         # expose the workspace emulator locally for `olef`
-ocloud devices catalog          # browse cloud emulators and remote phones
-ocloud host setup               # register this machine as a workspace/device host
-ocloud update                   # check for newer `ocloud` releases
+ocloud login                    # sign in through app.olef.dev; the session is saved for later commands
+ocloud whoami                   # who you are signed in as
+ocloud status                   # control plane and org summary
+ocloud inbox                    # approvals waiting for you
+ocloud init my-team             # scaffold a Blueprint, then: ocloud plan my-team / ocloud apply my-team
+ocloud ssh <workspace>          # open a shell on a workspace
+ocloud commands                 # every command (`--guide <topic>` goes deeper)
+ocloud logout                   # revoke and forget the saved session
 ```
+
+`ocloud login` keeps the session in an owner-only file (`~/.config/olef/ocloud.json`,
+`%APPDATA%\olef\ocloud.json` on Windows). For another Olef cell, pass its control URL
+and console: `ocloud --url https://api.example.com login --web-url https://app.example.com`.
 
 ## Security
 
