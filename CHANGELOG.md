@@ -4,6 +4,18 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.4.0
+
+People in an org now have roles, and you can be in more than one org.
+
+- **Roles**: every person is an Owner, Admin or Member. Owners and admins sit at the org's root, members in a team below it; only owners manage admins. An org always keeps an owner.
+- **`ocloud people`**: `ls`, `invite <email> [--role member|admin] [--scope <team>] [--email-link]`, `move`, `role`, `remove`, `make-owner`. `ocloud invite` is replaced by `ocloud people invite`.
+- **`ocloud org ls | use <org>`**: list your orgs and switch this CLI session between them.
+- **`ocloud invites ls | revoke`** for pending invites.
+- **Sessions**: a change to your role or team signs you out of that org only; your CLI session and API tokens no longer end when you sign out of the browser.
+- **Removing someone** ends their access to the org at once, including their API tokens and personal model keys; they keep their account and can be invited again.
+- **`ocloud commands --guide people`** explains roles and the verbs.
+
 ## v4.3.3
 
 Linked folders work with workspaces on your own machines.
