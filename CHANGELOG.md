@@ -4,6 +4,12 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.3.2
+
+Workspaces on VM hosts get their built-in tools refreshed too.
+
+- **VM hosts**: `ocloud host setup --runtime vm` installs the guest tools drive, so workspaces on your Linux machine pick up fixes on each cold start; `ocloud host status` shows whether a host has them. Re-run setup on existing VM hosts to get it.
+
 ## v4.3.1
 
 VM hosts download their images through Olef, and host workspaces use a post-quantum SSH key exchange.
