@@ -4,6 +4,18 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.5.0
+
+Everyone in an org now has a private personal scope, `~<name>`, for their own secrets, keys and workspaces.
+
+- **Personal scope**: one per person in each org, under their team. Only you, and work running inside it, can read what's in it; owners and admins see that it exists and what it spends, can stop its workspaces and set its budget, but can't open its secrets or workspaces. Teammates don't see it.
+- **`--scope ~`** means your personal scope: `ocloud secret set GITHUB_TOKEN --scope ~`, `ocloud model-key set --provider anthropic --scope ~`, `ocloud workspace create dev --scope ~`.
+- **`ocloud secret set <NAME>`** stores a secret by name.
+- **Personal model keys** now live in your personal scope and pay only for work there. `ocloud model-key set --personal` is gone, and keys added with it were removed: add them again with `--scope ~`.
+- **Personal budgets**: each personal scope can spend up to $10 by default, drawn from its team as it's used; owners and admins change it per org or per person.
+- **Moving or removing someone** moves or closes their personal scope with them; on removal its secrets and keys are deleted.
+- Older `ocloud` versions still work, except `model-key set --personal`.
+
 ## v4.4.0
 
 People in an org now have roles, and you can be in more than one org.
