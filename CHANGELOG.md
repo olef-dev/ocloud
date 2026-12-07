@@ -4,6 +4,16 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.3.0
+
+Workspaces can now run on your own machines, and come with a desktop.
+
+- **Your own machines**: `ocloud host setup` turns a Mac or Linux machine into a host for your org's workspaces; `ocloud host ls | status | set | drain | undrain | remove | uninstall`. Create on it with `ocloud workspace create --place host:<pool>`.
+- **VM hosts**: on Linux with KVM, `ocloud host setup --runtime vm` runs each workspace in its own microVM.
+- **Desktop**: `ocloud workspace create --image desktop`, then `ocloud desktop <name>` opens it in the browser; `--vnc` forwards it to a local VNC app.
+- **Workspace settings**: `ocloud workspace rename`, `ocloud workspace set --size`, and `ocloud preview create | ls | rm`.
+- **Your own SSH key**: `ocloud ssh --identity <key>` and `ocloud ssh-config --identity <key>`.
+
 ## v4.2.0
 
 Workspaces keep their files on their own disk, with snapshots and undo for deletes.
