@@ -4,6 +4,12 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.3.3
+
+Linked folders work with workspaces on your own machines.
+
+- **`ocloud link` on hosts**: the workspace copy now lives in the host workspace's folder, so `ocloud run` and `ocloud pull` work on Mac and Linux hosts.
+
 ## v4.3.2
 
 Workspaces on VM hosts get their built-in tools refreshed too.
