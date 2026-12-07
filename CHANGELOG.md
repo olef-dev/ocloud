@@ -4,6 +4,14 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.3.1
+
+VM hosts download their images through Olef, and host workspaces use a post-quantum SSH key exchange.
+
+- **VM hosts**: `ocloud host setup --runtime vm` fetches the signed images through your Olef sign-in; no public download needed.
+- **SSH on your own machines**: workspaces on a host negotiate `mlkem768x25519-sha256`, so OpenSSH no longer warns about the key exchange.
+- **Older workspaces**: SSH works right after a memory restore, and their built-in tools are refreshed on the next cold start.
+
 ## v4.3.0
 
 Workspaces can now run on your own machines, and come with a desktop.
