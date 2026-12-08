@@ -4,6 +4,15 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.6.0
+
+Deployment admins can now add and remove an org's credit without raw API calls.
+
+- **`ocloud admin credit <org> --usd N --reason "..."`** adds compute credit to an org (up to $1000 at a time).
+- **`ocloud admin debit <org> --usd N --reason "..."`** takes back credit the org hasn't spent.
+- **Console**: Admin › Orgs › **Credit** does the same from app.olef.dev.
+- **Open sign-up** now starts a new org with the same starter credit an Alpha invite gives, once per person.
+
 ## v4.5.0
 
 Everyone in an org now has a private personal scope, `~<name>`, for their own secrets, keys and workspaces.
