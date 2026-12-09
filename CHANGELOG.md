@@ -4,6 +4,16 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.7.0
+
+Workspaces now reach the internet through Olef's network controls, and can reach each other and an org's private services safely.
+
+- **Network policy per scope**: `ocloud network get|set|check|presets|log` sets what workspaces may reach (open, allowlist or nothing), with presets for package registries, GitHub and model providers, and dry run before enforcing.
+- **Ask for access**: `ocloud network request <workspace> <host>`; admins approve or deny with `ocloud network requests|approve|deny` or in the console Inbox.
+- **Workspace links**: from inside a workspace, `ssh olef-<name>` and `olef-link forward` reach other workspaces you're allowed to, with no login in the VM; `ocloud links ls`.
+- **Private hosts**: list an org's internal services with `ocloud network private` and run a connector in your network (`ocloud network connector`); workspaces reach only the ones turned on for them.
+- **Console**: scope Network and Links settings, a dry-run report, private hosts, internet traffic in Billing.
+
 ## v4.6.0
 
 Deployment admins can now add and remove an org's credit without raw API calls.
