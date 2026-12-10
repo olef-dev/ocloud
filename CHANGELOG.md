@@ -4,6 +4,14 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.9.1
+
+Agent runs are more reliable and easier to follow up.
+
+- **Run reports stay available**: `ocloud agent report <run> [--transcript]` shows a finished run's report or transcript; the console's run view keeps them after the run ends.
+- **Clear outcomes**: every run ends with a reason you can read, and shows the branch it committed to.
+- **Steadier starts**: runs no longer get stuck when a cloud worker is replaced, and a run that can't get its workspace ends with a clear message after a few minutes.
+
 ## v4.9.0
 
 Agents: give Claude Code or Codex a task, and it works on it in its own cloud workspace while you watch, answer its questions or stop it.
