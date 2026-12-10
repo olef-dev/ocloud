@@ -4,6 +4,15 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.10.0
+
+Agents can now work on your private GitHub repos and open draft pull requests, without your token ever entering the workspace.
+
+- **GitHub credentials**: `ocloud secret set GITHUB_TOKEN --scope ~ --kind credential --host github.com --user <login> --value-stdin` stores a fine-grained GitHub token in your personal Vault (or use the console Vault).
+- **Repos for agents**: `ocloud agent bindings <agent> --set repo-credential=vault:GITHUB_TOKEN` lets an agent use it; runs push to their own `olef/agent/<run>` branch and open a draft pull request with the report and cost.
+- **Safe by default**: agents can't push to other branches, change `.github/`, create tags or delete branches, and they only comment on their own pull request.
+- **Budgets checked up front**: creating an agent with a model budget too small for even one request is refused, with the minimum it needs.
+
 ## v4.9.1
 
 Agent runs are more reliable and easier to follow up.
