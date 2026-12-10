@@ -4,6 +4,15 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.8.0
+
+Cloud workspaces now come with AI coding agents ready to use, with no API key in the workspace.
+
+- **Claude Code and Codex in every new workspace**: `claude` and `codex` work in the terminal and on the desktop as soon as the workspace starts. Choose them with `ocloud workspace create <name> --agents claude-code,codex` (or `none`), and change them on a stopped workspace with `ocloud workspace set <ws> --agents …`.
+- **Your own model keys, kept out of the workspace**: model calls go through Olef using your organization's keys from the Vault, metered against the scope's budget. No key or token is ever stored inside the VM.
+- **Console**: an Agents section in New workspace and on the workspace page.
+- **Fairer limits**: model calls are now limited per workspace and per organization, and API tokens per person.
+
 ## v4.7.0
 
 Workspaces now reach the internet through Olef's network controls, and can reach each other and an org's private services safely.
