@@ -4,6 +4,12 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.10.1
+
+A fix for connecting agents to GitHub.
+
+- **Simpler repo binding**: give an agent your token with `ocloud agent bindings <agent> --set repo:<need>=vault:GITHUB_TOKEN` (for example `repo:app`), the same name `ocloud agent show` and the console list. The separate `repo-credential` binding is gone.
+
 ## v4.10.0
 
 Agents can now work on your private GitHub repos and open draft pull requests, without your token ever entering the workspace.
