@@ -4,6 +4,16 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.9.0
+
+Agents: give Claude Code or Codex a task, and it works on it in its own cloud workspace while you watch, answer its questions or stop it.
+
+- **Agents**: `ocloud agent create <name> --harness claude-code|codex` makes an agent with its own workspace and budget; `ocloud agent ls|show|bindings|delete` manage it.
+- **Runs**: `ocloud agent run <agent> "<task>" [--repo …]` starts a run; `runs`, `logs --follow`, `say`, `stop` and `answer` follow and steer it. Runs stop cleanly at the agent's budget, time or turn limits and keep their work on a branch.
+- **People in the loop**: agents can ask you questions and request approvals; answer them in the console or with `ocloud agent answer`. Approvals for anything that runs code are confirmed in the console.
+- **Console**: an Agents page, an agent page (setup, needs, memory, runs) and a live run view; agent questions show in the Inbox.
+- **MCP**: tools to list agents and runs, start and stop runs, and answer questions.
+
 ## v4.8.0
 
 Cloud workspaces now come with AI coding agents ready to use, with no API key in the workspace.
