@@ -4,6 +4,14 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.11.0
+
+Retry a flow emission after a lost response without sending the same event twice.
+
+- Pass `--idempotency-key` to `ocloud flow emit`. Reuse the same key and payload within 24 hours to retrieve the original result. A changed payload with the same key is rejected.
+- Browse artifact folders and versions, share files, and inspect job runs.
+- Use `ocloud workspace tiers` to check available sizes and capacity. The new `emulator` commands are available to Android pilot participants.
+
 ## v4.10.1
 
 A fix for connecting agents to GitHub.
