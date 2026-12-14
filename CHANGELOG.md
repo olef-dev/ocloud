@@ -4,6 +4,13 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.11.1
+
+Sign in to Livd Olef from the CLI.
+
+- Use `ocloud --url https://api.livd.olef.dev login --web-url https://livd.olef.dev`. The CLI checks that the console and API belong to the same installation.
+- On installations that enable managed test accounts, pass `--email` and pipe the password to `--password-stdin`. Specify the installation with `--url` or `OLEF_CONTROL_URL`.
+
 ## v4.11.0
 
 Retry a flow emission after a lost response without sending the same event twice.
