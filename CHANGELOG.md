@@ -4,6 +4,19 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.12.0
+
+Create agents locally and talk to them in your cloud workspaces.
+
+- Use `ocloud agent init`, `commit` and `deploy` to version a template and install it in a running workspace.
+- Start and resume conversations, choose a model and thinking effort, and share selected project files with an agent.
+- Check `ocloud conversation inbox` for questions, files and folders. Review tool permissions in the signed-in web console.
+- Send a reply to a flow and limit how many events another conversation can receive.
+
+Run `ocloud conversation --help` for the available commands. Workspace conversations require a compatible Olef Cloud installation.
+
+On Windows, commit the template first and deploy with `--revision`. Direct deployment from a local folder can exceed the Windows command length limit.
+
 ## v4.11.1
 
 Sign in to Livd Olef from the CLI.
