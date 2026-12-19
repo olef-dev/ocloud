@@ -4,6 +4,15 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.13.0
+
+Platform hardening, stdio MCP integration, and improved reliability across CLI, console, and control plane.
+
+- **Stdio MCP & project credentials**: run `olef-mcp` over `--stdio` with workspace `ocloud.json` credential discovery, command aliases, and richer tool annotations.
+- **Hardened auth & isolation**: saved code-host credentials are use-only across console, CLI, and workloads; PKCE flows enforce exact redirect URI matching; and worker/connector egress guards block metadata, loopback, and keep-alive bypass paths.
+- **Smoother CLI & web console UX**: consistent JSON error envelopes and non-TTY table formatting in `ocloud`, plus error boundaries, updated workspace tier pricing, local fonts, and improved desktop lifecycle handling in the web console.
+- **Higher concurrency & cleaner rollouts**: dedicated read/write Postgres pools, readiness probes, and bounded graceful shutdown drains keep control, edge, gateway, relay, and worker VMs responsive under load.
+
 ## v4.12.0
 
 Create agents locally and talk to them in your cloud workspaces.
