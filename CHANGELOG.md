@@ -4,6 +4,18 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.14.0
+
+Olef Cloud now has one budget for machines, disks, internet and AI.
+
+- `--model-budget-usd` and `--model-hold-id` are removed: give `agent create`, `agent bindings` and `scope create` one amount with `--budget-usd`.
+- A new agent starts with $10 for everything, and each run shows what AI and the machine cost.
+- AI on your organization's own provider key costs nothing at Olef; you still see its tokens and the provider's estimated price.
+- When money runs low, AI stops first, so running machines and their disks stay paid for longer.
+- `agent create` can choose the workspace's image and tier.
+
+Upgrade before you create agents or scopes: the hosted service refuses the two-budget requests of earlier versions.
+
 ## v4.13.0
 
 Platform hardening, stdio MCP integration, and improved reliability across CLI, console, and control plane.
