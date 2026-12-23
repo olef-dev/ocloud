@@ -4,6 +4,16 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.15.0
+
+Agents now always work inside a workspace, and a scope says when its money runs short.
+
+- The older dedicated agents are gone, with their runs, conversations and schedules: `agent create`, `agent run` and the commands around them are removed. `agent init`, `agent deploy` and the rest of the workspace agent commands stay.
+- `billing needs` shows which scopes don't have enough money for the next 7 days, what costs it, and when the money ends.
+- `scope add-money` moves money into a scope from the one above it. Closing the scope gives back what is left.
+
+Upgrade together with the menu bar app: earlier versions of both ask the hosted service for agents that it no longer has.
+
 ## v4.14.0
 
 Olef Cloud now has one budget for machines, disks, internet and AI.
