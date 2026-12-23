@@ -4,6 +4,16 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.16.0
+
+A scope's budget can now refill on a schedule.
+
+- `scope create` sets a refill along with the budget: every 28 days, the budget fills up to that amount again from the scope above. `--refill-days` changes the period and `--no-refill` leaves it out.
+- `scope create --workspace small:claude-code` works out the budget from the workspaces you plan, and `scope suggest-budget` only shows it.
+- `scope refill` sets, changes or stops the refill of an existing scope. Scopes you already have don't refill until you set one.
+- When the scope above is short, the refill takes what is there, and the rest follows once there is money.
+- `billing needs` looks ahead to the next refill when a scope has one.
+
 ## v4.15.0
 
 Agents now always work inside a workspace, and a scope says when its money runs short.
