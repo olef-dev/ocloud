@@ -4,6 +4,13 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.16.1
+
+A small release that makes workspaces easier to use from scripts and agents.
+
+- `ocloud … | head` ends quietly instead of crashing.
+- `ocloud commands --guide workspaces` and `--guide preview` explain running commands, idle stop, Docker, GitHub sign-in and preview links.
+
 ## v4.16.0
 
 A scope's budget can now refill on a schedule.
@@ -19,6 +26,7 @@ A scope's budget can now refill on a schedule.
 Agents now always work inside a workspace, and a scope says when its money runs short.
 
 - The older dedicated agents are gone, with their runs, conversations and schedules: `agent create`, `agent run` and the commands around them are removed. `agent init`, `agent deploy` and the rest of the workspace agent commands stay.
+- Olef no longer stores GitHub tokens or adds them to `git` and `gh`: that worked only for the older agents. A token saved earlier can only be revoked. Sign in to GitHub inside the workspace instead.
 - `billing needs` shows which scopes don't have enough money for the next 7 days, what costs it, and when the money ends.
 - `scope add-money` moves money into a scope from the one above it. Closing the scope gives back what is left.
 
