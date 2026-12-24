@@ -4,6 +4,17 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.18.0
+
+A cloud Android device can now live in any scope you can use, not only your personal one.
+
+- `ocloud emulator quote --scope SCOPE_ID` prices a device for that scope. `create` uses the scope in the quote. Without `--scope`, the device goes in your personal scope as before.
+- The device spends that scope's budget and follows its policy. Only you can see, start or connect to it, and its scope can't change later.
+- `ocloud emulator ls` shows each device's scope. `ocloud emulator get` also shows its scope ID.
+- You can link a device to a workspace in any of your scopes. If the workspace is outside your personal scope, the approval warns that everyone who can open it can control the device.
+- To keep devices out of a scope, deny `emulator:*` on it or in its policy. Leaving it out of the scope's `--allow` list isn't enough, because that list limits credentials inside the scope, not the people who reach it from above.
+- The installation must also run the matching Olef version. An older one refuses `--scope`.
+
 ## v4.17.2
 
 `ocloud emulator start` now says when the budget is too low to start a device. It used to show only an HTTP 409 and suggest checking the device.
