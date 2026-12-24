@@ -4,6 +4,15 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.17.0
+
+Workspaces can use your organization's GitHub repositories without a token or a sign-in.
+
+- `ocloud github` connects an organization's own GitHub App and chooses which scopes may read or push each repository.
+- `ocloud commands --guide github` explains cloning, pushing and opening pull requests from a workspace.
+- `workspace create` without `--scope` names the scopes that have GitHub repositories when the one it picked has none.
+- `workspace sizes` lists only the sizes you may use, on servers that have this update.
+
 ## v4.16.1
 
 A small release that makes workspaces easier to use from scripts and agents.
