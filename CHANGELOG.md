@@ -4,6 +4,13 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.17.1
+
+Creating or starting a workspace no longer fails while a new machine joins.
+
+- `workspace create`, `restore` and `start` wait up to four and a half minutes for Olef to add a machine. They used to stop after 30 seconds with "operation timed out".
+- `ocloud ssh`, `forward` and `desktop` give a stopped workspace its full boot time after that wait.
+
 ## v4.17.0
 
 Workspaces can use your organization's GitHub repositories without a token or a sign-in.
