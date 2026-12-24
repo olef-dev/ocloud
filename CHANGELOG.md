@@ -4,6 +4,13 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.17.2
+
+`ocloud emulator start` now says when the budget is too low to start a device. It used to show only an HTTP 409 and suggest checking the device.
+
+- The message points to Billing in the Olef console and says who can add budget or settle unpaid charges.
+- The installation must also run the matching Olef version. An older one still answers with HTTP 409.
+
 ## v4.17.1
 
 Creating or starting a workspace no longer fails while a new machine joins.
