@@ -4,6 +4,16 @@ Release notes for Olef Cloud CLI (`ocloud`). Every release, with its binaries, i
 [Releases page](https://github.com/olef-dev/ocloud/releases).
 
 
+## v4.19.0
+
+What a scope allows is now written down when it is created, and you can change it later.
+
+- `ocloud scope allow SCOPE billing:draw` adds a permission to a scope, and `--remove` takes one away. You need `scope:create` in the scope above and your own sign-in. An API token or an agent can't do it. A scope never allows more than the scope above it, and what it loses, the scopes inside it lose too. Each change is in the event log.
+- `ocloud scope create` without `--allow` now copies what the parent allows. Before, the new scope allowed nothing. `--allow-nothing` still gives you that. It also copies the parent's dispatchers and always keeps its denies. The command prints what the scope got.
+- `ocloud workspace create` says when agents in the workspace can't use AI because its scope doesn't allow `billing:draw`, and how to allow it.
+- An older `ocloud` can't read the new `ScopeAllowSet` event when it lists events, so update it.
+- `ocloud scope allow` needs an installation that runs the matching Olef version.
+
 ## v4.18.0
 
 A cloud Android device can now live in any scope you can use, not only your personal one.
